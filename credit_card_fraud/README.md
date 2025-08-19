@@ -31,4 +31,3 @@ Evaluated with a **temporal train/test split** to simulate real-world deployment
 
 ---
 
-## 📂 Repo Structure
