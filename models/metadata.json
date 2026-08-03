@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "saved_at": "2025-08-18T23:36:08",
+  "model": {
+    "type": "LGBMClassifier",
+    "library_versions": {
+      "scikit_learn": "1.7.1"
+    },
+    "parameters": {
+      "class_weight": "balanced",
+      "max_bin": 299,
+      "n_estimators": 95,
+      "num_leaves": 20,
+      "objective": "binary",
+      "random_state": 42,
+      "reg_lambda": 1
+    }
+  },
+  "features": [
+    "V16",
+    "V25",
+    "V15",
+    "V27",
+    "V10",
+    "V11",
+    "V12",
+    "V14",
+    "V17",
+    "V28",
+    "Amount_log1p",
+    "hour_sin",
+    "hour_cos"
+  ],
+  "evaluation": {
+    "strategy": "chronological_80_20_holdout",
+    "train_rows": 227845,
+    "test_rows": 56962,
+    "train_fraud_cases": 417,
+    "test_fraud_cases": 75
+  },
+  "metrics": {
+    "pr_auc": 0.7941,
+    "roc_auc": 0.9555
+  },
+  "operating_points": {
+    "p80": {
+      "threshold": 0.962,
+      "precision": 0.806,
+      "recall": 0.773
+    },
+    "p85": {
+      "threshold": 0.9842,
+      "precision": 0.851,
+      "recall": 0.76
+    },
+    "p90": {
+      "threshold": 0.9907,
+      "precision": 0.905,
+      "recall": 0.76
+    },
+    "p95": {
+      "threshold": 0.9961,
+      "precision": 0.964,
+      "recall": 0.707
+    }
+  }
+}
