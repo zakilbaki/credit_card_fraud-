@@ -1,0 +1,21 @@
+.DS_Store
+.env
+.idea/
+.venv/
+.vscode/
+__pycache__/
+*.egg-info/
+*.py[cod]
+.coverage
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+htmlcov/
+notebooks/.ipynb_checkpoints/
+
+# Downloaded data
+data/*.csv
+data/*.parquet
+data/*.zip
+!data/README.md
