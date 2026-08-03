@@ -144,11 +144,4 @@ GitHub Actions runs the same checks on Python 3.10 and 3.12.
 └── tests/                 # Unit tests for preprocessing and inference
 ```
 
-## Limitations
 
-- PCA-anonymized features reduce business interpretability.
-- The model is not calibrated against a real investigation cost matrix.
-- Concept drift and delayed fraud labels are not modeled.
-- The recorded holdout was observed during feature iteration and should not be treated as a final
-  unbiased estimate.
-- This project is an educational model, not a payment authorization system.
