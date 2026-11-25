@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="770" viewBox="0 0 1120 770" role="img" aria-labelledby="title desc">
+<title id="title">One feature contract, two execution paths</title><desc id="desc">Historical evaluation and packaged transaction scoring share the same transformations.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#64748b"/></marker></defs>
+<rect width="1120" height="770" fill="#f8fafc"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="40" y="42" font-size="13" fill="#0f766e" font-weight="700">CREDIT CARD FRAUD / TRAINING AND INFERENCE</text>
+<text x="40" y="84" font-size="29" fill="#0f172a" font-weight="700">One feature contract, two execution paths</text>
+<text x="40" y="116" font-size="16" fill="#475569" font-weight="400">Historical evaluation and packaged transaction scoring share the same transformations.</text>
+<rect x="40" y="155" width="1040" height="240" rx="16" fill="#f1f5f9" stroke="#dde5ed" stroke-width="1"/>
+<text x="60" y="183" font-size="12" fill="#475569" font-weight="700">HISTORICAL MODEL DEVELOPMENT</text>
+<rect x="60" y="215" width="280" height="84" rx="12" fill="#eaf5f2" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="60" y="227" width="4" height="60" fill="#0f766e" rx="2"/>
+<text x="77" y="242" font-size="17" fill="#0f172a" font-weight="700">284,807 transactions</text>
+<text x="77" y="265" font-size="13" fill="#475569" font-weight="400">Chronological 80/20 split</text>
+<rect x="400" y="215" width="290" height="84" rx="12" fill="#efedf8" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="400" y="227" width="4" height="60" fill="#6860a5" rx="2"/>
+<text x="417" y="242" font-size="17" fill="#0f172a" font-weight="700">Training partition</text>
+<text x="417" y="265" font-size="13" fill="#475569" font-weight="400">Feature engineering + LightGBM</text>
+<rect x="750" y="215" width="305" height="84" rx="12" fill="#e8f2fc" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="750" y="227" width="4" height="60" fill="#335d9e" rx="2"/>
+<text x="767" y="242" font-size="17" fill="#0f172a" font-weight="700">Holdout predictions</text>
+<text x="767" y="265" font-size="13" fill="#475569" font-weight="400">Metrics and operating-point selection</text>
+<path d="M340,257 L400,257" fill="none" stroke="#64748b" stroke-width="1.8"/>
+<polygon points="400.0,257.0 392.0,261.0 392.0,253.0" fill="#64748b"/>
+<path d="M690,257 L750,257" fill="none" stroke="#64748b" stroke-width="1.8"/>
+<polygon points="750.0,257.0 742.0,261.0 742.0,253.0" fill="#64748b"/>
+<text x="60" y="363" font-size="14" fill="#475569" font-weight="400">Holdout: 56,962 transactions, 75 frauds. Thresholds are selected on these same predictions.</text>
+<rect x="40" y="435" width="1040" height="215" rx="16" fill="#f1f5f9" stroke="#dde5ed" stroke-width="1"/>
+<text x="60" y="463" font-size="12" fill="#475569" font-weight="700">PACKAGED INFERENCE</text>
+<rect x="60" y="495" width="280" height="84" rx="12" fill="#eaf5f2" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="60" y="507" width="4" height="60" fill="#0f766e" rx="2"/>
+<text x="77" y="522" font-size="17" fill="#0f172a" font-weight="700">Transaction JSON</text>
+<text x="77" y="545" font-size="13" fill="#475569" font-weight="400">Ten PCA fields, Time, Amount</text>
+<rect x="400" y="495" width="290" height="100" rx="12" fill="#efedf8" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="400" y="507" width="4" height="76" fill="#6860a5" rx="2"/>
+<text x="417" y="522" font-size="17" fill="#0f172a" font-weight="700">FraudPredictor</text>
+<text x="417" y="545" font-size="13" fill="#475569" font-weight="400">Shared feature contract</text>
+<text x="417" y="563" font-size="13" fill="#475569" font-weight="400">Model + threshold metadata</text>
+<rect x="750" y="495" width="305" height="100" rx="12" fill="#e8f2fc" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="750" y="507" width="4" height="76" fill="#335d9e" rx="2"/>
+<text x="767" y="522" font-size="17" fill="#0f172a" font-weight="700">Score and alert decision</text>
+<text x="767" y="545" font-size="13" fill="#475569" font-weight="400">Select a documented operating point</text>
+<path d="M340,537 L400,537" fill="none" stroke="#64748b" stroke-width="1.8"/>
+<polygon points="400.0,537.0 392.0,541.0 392.0,533.0" fill="#64748b"/>
+<path d="M690,545 L750,545" fill="none" stroke="#64748b" stroke-width="1.8"/>
+<polygon points="750.0,545.0 742.0,549.0 742.0,541.0" fill="#64748b"/>
+<path d="M900,299 L900,416 L545,416 L545,495" fill="none" stroke="#64748b" stroke-width="1.8"/>
+<polygon points="545.0,495.0 541.0,487.0 549.0,487.0" fill="#64748b"/>
+<text x="600" y="409" font-size="12" fill="#475569" font-weight="400">packaged artifacts</text>
+<line x1="40" y1="715" x2="1080" y2="715" stroke="#dbe3ec"/>
+<text x="40" y="742" font-size="12" fill="#475569" font-weight="400">Operating points describe a precision–recall trade-off on the holdout, not an independently validated policy.</text>
+</g></svg>

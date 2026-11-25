@@ -1,147 +1,83 @@
 # Credit Card Fraud Detection
 
-[![CI](https://github.com/zakilbaki/credit_card_fraud-/actions/workflows/ci.yml/badge.svg)](https://github.com/zakilbaki/credit_card_fraud-/actions/workflows/ci.yml)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-315f8a.svg)](https://www.python.org/)
+LightGBM classification for rare fraudulent payments, with chronological evaluation, explicit alert thresholds, and a shared feature pipeline for training and inference.
 
-LightGBM classifier for identifying rare fraudulent transactions in the
-[Kaggle Credit Card Fraud Detection dataset](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud).
-The project uses a chronological split, reports precision-recall metrics for the imbalanced
-target, and exposes a validated command-line inference interface.
+The dataset contains **284,807 transactions**, including **492 frauds**. Evaluation therefore uses average precision and threshold-specific precision/recall rather than accuracy alone.
 
-## Results
+## Recorded model evaluation
 
-The versioned model metadata reports evaluation on the final 20% of transactions as a temporal
-holdout.
+The versioned metadata describes a chronological 80/20 split: 227,845 training transactions and 56,962 holdout transactions, including 75 frauds.
 
-| Metric | Temporal holdout |
+| Metric | Recorded holdout result |
 | --- | ---: |
-| PR-AUC | **0.7941** |
-| ROC-AUC | **0.9555** |
+| Average precision, stored as PR-AUC | 0.7941 |
+| ROC-AUC | 0.9555 |
 
-| Precision target | Threshold | Precision | Recall |
+| Operating point | Threshold | Precision | Recall |
 | --- | ---: | ---: | ---: |
-| 80% | 0.9620 | 0.806 | 0.773 |
-| 85% | 0.9842 | 0.851 | 0.760 |
-| 90% | 0.9907 | 0.905 | 0.760 |
-| 95% | 0.9961 | 0.964 | 0.707 |
+| P80 | 0.9620 | 80.6% | 77.3% |
+| P85 | 0.9842 | 85.1% | 76.0% |
+| P90 | 0.9907 | 90.5% | 76.0% |
+| P95 | 0.9961 | 96.4% | 70.7% |
 
-At the 90% precision operating point, the model recovers 76% of the fraud cases in the
-holdout while roughly one alert in ten is a false alert. PR-AUC is the primary ranking metric
-because only 492 of the 284,807 transactions are fraudulent.
+Thresholds are selected from the evaluated holdout's precision-recall curve. Feature iteration also used this period. These operating points describe that dataset, not an independently evaluated alert policy.
 
-## Validation design
+[Model metadata](models/metadata.json) · [Experimental notebook](notebooks/credit_card_fraud_detection.ipynb)
 
-- Transactions are sorted by `Time` before splitting.
-- The first 80% form the training set and the last 20% form the temporal holdout.
-- `Amount` is transformed with `log1p`.
-- Hour-of-day is represented with cyclical sine and cosine features.
-- A class-weighted LightGBM model uses 13 selected features.
-- Operating thresholds are derived from the precision-recall curve.
+![Choose an operating point explicitly](docs/assets/operating-points.png)
 
-The split is more realistic than a random split, but it is not a complete production
-validation. Feature iteration observed the same holdout, so a future experiment should reserve
-a second untouched time period or use nested temporal validation.
+## Training and inference
 
-## Installation
+![Technical architecture](docs/assets/architecture.svg)
+
+[Diagram source](docs/visuals/visual_spec.json)
+
+Thirteen features combine ten anonymized variables with log-transformed amount and cyclical hour encodings. The feature list and model parameters are recorded with the serialized model.
+
+## Install and predict
+
+Requires Python 3.10+. LightGBM requires an OpenMP runtime; macOS users can install it with `brew install libomp`.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+fraud-detect --input examples/transaction.json --operating-point p90 --pretty
 ```
 
-For tests and linting:
+The response includes `fraud_probability`, `is_fraud`, the operating point, and its threshold. The score is not presented as a calibrated probability estimate.
 
-```bash
-python -m pip install -r requirements-dev.txt
+Python interface:
+
+```python
+import json
+from pathlib import Path
+from fraud_detection import FraudPredictor
+
+transaction = json.loads(Path("examples/transaction.json").read_text())
+result = FraudPredictor(operating_point="p90").predict(transaction)
+print(result.as_dict())
 ```
 
-For the exploratory notebook:
+Only deserialize trusted model artifacts.
 
-```bash
-python -m pip install -r requirements-analysis.txt
-```
+## Reproduce training
 
-LightGBM also requires OpenMP. On macOS with Homebrew, install it once with
-`brew install libomp`.
-
-## Dataset
-
-Download `creditcard.csv` from Kaggle and place it at `data/creditcard.csv`. The dataset is not
-committed because it is distributed separately by its publisher.
-
-## Train and evaluate
+Download `creditcard.csv` following [data/README.md](data/README.md), then run:
 
 ```bash
 python -m fraud_detection.training --data data/creditcard.csv
 ```
 
-The command:
+The command rebuilds the chronological split, fits LightGBM, calculates ranking metrics and operating points, and writes the model and metadata. Reproduction replaces the default artifact paths; use the command's output-path options to retain an existing run.
 
-1. engineers the same features used by inference;
-2. performs the chronological split;
-3. trains the LightGBM classifier;
-4. evaluates PR-AUC, ROC-AUC, and precision operating points;
-5. writes `models/lgbm_model.joblib` and `models/metadata.json`.
-
-The exploratory workflow remains available in
-[`notebooks/credit_card_fraud_detection.ipynb`](notebooks/credit_card_fraud_detection.ipynb).
-
-## Run inference
-
-The CLI accepts either a JSON file or an inline JSON object. Raw `Amount` and `Time` fields are
-converted into the derived features expected by the model.
+## Verify
 
 ```bash
-fraud-detect --input examples/transaction.json --operating-point p90 --pretty
-```
-
-Example output:
-
-```json
-{
-  "fraud_probability": 0.0015187297111879097,
-  "is_fraud": false,
-  "operating_point": "p90",
-  "threshold": 0.9907
-}
-```
-
-Python API:
-
-```python
-from fraud_detection import FraudPredictor
-
-predictor = FraudPredictor(operating_point="p90")
-result = predictor.predict(transaction)
-print(result.as_dict())
-```
-
-Only load the bundled `joblib` artifact if you trust this repository. Pickle-compatible model
-formats can execute code during deserialization.
-
-## Quality checks
-
-```bash
+python -m pip install -r requirements-dev.txt
 ruff check .
 ruff format --check .
 pytest -q
 ```
 
-GitHub Actions runs the same checks on Python 3.10 and 3.12.
-
-## Project structure
-
-```text
-.
-├── data/                  # Dataset instructions; raw CSV is ignored
-├── examples/              # Example inference payloads
-├── models/                # Versioned model and metadata
-├── notebooks/             # Exploratory analysis and experiments
-├── reports/               # Detailed methodology and figures
-├── src/fraud_detection/   # Features, training, prediction, and CLI
-└── tests/                 # Unit tests for preprocessing and inference
-```
-
-
+[Feature contract](src/fraud_detection/features.py) · [Predictor](src/fraud_detection/predictor.py) · [Training](src/fraud_detection/training.py) · [Detailed report](reports/Report.md)

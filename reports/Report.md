@@ -67,13 +67,6 @@ missing or non-finite values, and applies the requested operating threshold.
 The output contains the fraud probability, binary decision, selected threshold, and operating
 point. This contract is exercised by unit tests and the command-line interface.
 
-## 6. Limitations
+## 6. Evaluation scope
 
-- The PCA features are anonymized and cannot support detailed business explanations.
-- Class-weighted training scores are not probability-calibrated for a live transaction stream.
-- Concept drift and delayed fraud labels are outside the current pipeline.
-- Feature iteration observed the same temporal holdout. A second untouched time window is needed
-  for a final unbiased estimate.
-- Alert thresholds are not yet optimized against investigation capacity or financial loss.
-
-The model is an educational risk-ranking artifact, not a production payment authorization system.
+Feature iteration and operating-threshold selection used the same temporal holdout. The reported scores describe that development process, rather than an independent evaluation of a frozen alert policy. Class-weighted LightGBM outputs are ranking scores; probability calibration has not been evaluated.

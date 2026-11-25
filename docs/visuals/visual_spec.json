@@ -1,0 +1,421 @@
+{
+  "diagrams": [
+    {
+      "width": 1120,
+      "height": 770,
+      "title": "One feature contract, two execution paths",
+      "description": "Historical evaluation and packaged transaction scoring share the same transformations.",
+      "filename": "architecture.svg",
+      "elements": [
+        {
+          "kind": "text",
+          "x": 40,
+          "y": 42,
+          "text": "CREDIT CARD FRAUD / TRAINING AND INFERENCE",
+          "font_size": 13,
+          "fill": "#0f766e",
+          "font_weight": 700
+        },
+        {
+          "kind": "text",
+          "x": 40,
+          "y": 84,
+          "text": "One feature contract, two execution paths",
+          "font_size": 29,
+          "fill": "#0f172a",
+          "font_weight": 700
+        },
+        {
+          "kind": "text",
+          "x": 40,
+          "y": 116,
+          "text": "Historical evaluation and packaged transaction scoring share the same transformations.",
+          "font_size": 16,
+          "fill": "#475569",
+          "font_weight": 400
+        },
+        {
+          "kind": "rect",
+          "x": 40,
+          "y": 155,
+          "width": 1040,
+          "height": 240,
+          "rx": 16,
+          "fill": "#f1f5f9",
+          "stroke": "#dde5ed",
+          "stroke_width": 1
+        },
+        {
+          "kind": "text",
+          "x": 60,
+          "y": 183,
+          "text": "HISTORICAL MODEL DEVELOPMENT",
+          "font_size": 12,
+          "fill": "#475569",
+          "font_weight": 700
+        },
+        {
+          "kind": "rect",
+          "x": 60,
+          "y": 215,
+          "width": 280,
+          "height": 84,
+          "rx": 12,
+          "fill": "#eaf5f2",
+          "stroke": "#cbd5e1",
+          "stroke_width": 1
+        },
+        {
+          "kind": "rect",
+          "x": 60,
+          "y": 227,
+          "width": 4,
+          "height": 60,
+          "fill": "#0f766e",
+          "rx": 2
+        },
+        {
+          "kind": "text",
+          "x": 77,
+          "y": 242,
+          "text": "284,807 transactions",
+          "font_size": 17,
+          "fill": "#0f172a",
+          "font_weight": 700
+        },
+        {
+          "kind": "text",
+          "x": 77,
+          "y": 265,
+          "text": "Chronological 80/20 split",
+          "font_size": 13,
+          "fill": "#475569",
+          "font_weight": 400
+        },
+        {
+          "kind": "rect",
+          "x": 400,
+          "y": 215,
+          "width": 290,
+          "height": 84,
+          "rx": 12,
+          "fill": "#efedf8",
+          "stroke": "#cbd5e1",
+          "stroke_width": 1
+        },
+        {
+          "kind": "rect",
+          "x": 400,
+          "y": 227,
+          "width": 4,
+          "height": 60,
+          "fill": "#6860a5",
+          "rx": 2
+        },
+        {
+          "kind": "text",
+          "x": 417,
+          "y": 242,
+          "text": "Training partition",
+          "font_size": 17,
+          "fill": "#0f172a",
+          "font_weight": 700
+        },
+        {
+          "kind": "text",
+          "x": 417,
+          "y": 265,
+          "text": "Feature engineering + LightGBM",
+          "font_size": 13,
+          "fill": "#475569",
+          "font_weight": 400
+        },
+        {
+          "kind": "rect",
+          "x": 750,
+          "y": 215,
+          "width": 305,
+          "height": 84,
+          "rx": 12,
+          "fill": "#e8f2fc",
+          "stroke": "#cbd5e1",
+          "stroke_width": 1
+        },
+        {
+          "kind": "rect",
+          "x": 750,
+          "y": 227,
+          "width": 4,
+          "height": 60,
+          "fill": "#335d9e",
+          "rx": 2
+        },
+        {
+          "kind": "text",
+          "x": 767,
+          "y": 242,
+          "text": "Holdout predictions",
+          "font_size": 17,
+          "fill": "#0f172a",
+          "font_weight": 700
+        },
+        {
+          "kind": "text",
+          "x": 767,
+          "y": 265,
+          "text": "Metrics and operating-point selection",
+          "font_size": 13,
+          "fill": "#475569",
+          "font_weight": 400
+        },
+        {
+          "kind": "path",
+          "d": "M340,257 L400,257",
+          "fill": "none",
+          "stroke": "#64748b",
+          "stroke_width": 1.8,
+          "marker_end": "url(#arrow)"
+        },
+        {
+          "kind": "path",
+          "d": "M690,257 L750,257",
+          "fill": "none",
+          "stroke": "#64748b",
+          "stroke_width": 1.8,
+          "marker_end": "url(#arrow)"
+        },
+        {
+          "kind": "text",
+          "x": 60,
+          "y": 363,
+          "text": "Holdout: 56,962 transactions, 75 frauds. Thresholds are selected on these same predictions.",
+          "font_size": 14,
+          "fill": "#475569",
+          "font_weight": 400
+        },
+        {
+          "kind": "rect",
+          "x": 40,
+          "y": 435,
+          "width": 1040,
+          "height": 215,
+          "rx": 16,
+          "fill": "#f1f5f9",
+          "stroke": "#dde5ed",
+          "stroke_width": 1
+        },
+        {
+          "kind": "text",
+          "x": 60,
+          "y": 463,
+          "text": "PACKAGED INFERENCE",
+          "font_size": 12,
+          "fill": "#475569",
+          "font_weight": 700
+        },
+        {
+          "kind": "rect",
+          "x": 60,
+          "y": 495,
+          "width": 280,
+          "height": 84,
+          "rx": 12,
+          "fill": "#eaf5f2",
+          "stroke": "#cbd5e1",
+          "stroke_width": 1
+        },
+        {
+          "kind": "rect",
+          "x": 60,
+          "y": 507,
+          "width": 4,
+          "height": 60,
+          "fill": "#0f766e",
+          "rx": 2
+        },
+        {
+          "kind": "text",
+          "x": 77,
+          "y": 522,
+          "text": "Transaction JSON",
+          "font_size": 17,
+          "fill": "#0f172a",
+          "font_weight": 700
+        },
+        {
+          "kind": "text",
+          "x": 77,
+          "y": 545,
+          "text": "Ten PCA fields, Time, Amount",
+          "font_size": 13,
+          "fill": "#475569",
+          "font_weight": 400
+        },
+        {
+          "kind": "rect",
+          "x": 400,
+          "y": 495,
+          "width": 290,
+          "height": 100,
+          "rx": 12,
+          "fill": "#efedf8",
+          "stroke": "#cbd5e1",
+          "stroke_width": 1
+        },
+        {
+          "kind": "rect",
+          "x": 400,
+          "y": 507,
+          "width": 4,
+          "height": 76,
+          "fill": "#6860a5",
+          "rx": 2
+        },
+        {
+          "kind": "text",
+          "x": 417,
+          "y": 522,
+          "text": "FraudPredictor",
+          "font_size": 17,
+          "fill": "#0f172a",
+          "font_weight": 700
+        },
+        {
+          "kind": "text",
+          "x": 417,
+          "y": 545,
+          "text": "Shared feature contract",
+          "font_size": 13,
+          "fill": "#475569",
+          "font_weight": 400
+        },
+        {
+          "kind": "text",
+          "x": 417,
+          "y": 563,
+          "text": "Model + threshold metadata",
+          "font_size": 13,
+          "fill": "#475569",
+          "font_weight": 400
+        },
+        {
+          "kind": "rect",
+          "x": 750,
+          "y": 495,
+          "width": 305,
+          "height": 100,
+          "rx": 12,
+          "fill": "#e8f2fc",
+          "stroke": "#cbd5e1",
+          "stroke_width": 1
+        },
+        {
+          "kind": "rect",
+          "x": 750,
+          "y": 507,
+          "width": 4,
+          "height": 76,
+          "fill": "#335d9e",
+          "rx": 2
+        },
+        {
+          "kind": "text",
+          "x": 767,
+          "y": 522,
+          "text": "Score and alert decision",
+          "font_size": 17,
+          "fill": "#0f172a",
+          "font_weight": 700
+        },
+        {
+          "kind": "text",
+          "x": 767,
+          "y": 545,
+          "text": "Select a documented operating point",
+          "font_size": 13,
+          "fill": "#475569",
+          "font_weight": 400
+        },
+        {
+          "kind": "path",
+          "d": "M340,537 L400,537",
+          "fill": "none",
+          "stroke": "#64748b",
+          "stroke_width": 1.8,
+          "marker_end": "url(#arrow)"
+        },
+        {
+          "kind": "path",
+          "d": "M690,545 L750,545",
+          "fill": "none",
+          "stroke": "#64748b",
+          "stroke_width": 1.8,
+          "marker_end": "url(#arrow)"
+        },
+        {
+          "kind": "path",
+          "d": "M900,299 L900,416 L545,416 L545,495",
+          "fill": "none",
+          "stroke": "#64748b",
+          "stroke_width": 1.8,
+          "marker_end": "url(#arrow)"
+        },
+        {
+          "kind": "text",
+          "x": 600,
+          "y": 409,
+          "text": "packaged artifacts",
+          "font_size": 12,
+          "fill": "#475569",
+          "font_weight": 400
+        },
+        {
+          "kind": "line",
+          "x1": 40,
+          "y1": 715,
+          "x2": 1080,
+          "y2": 715,
+          "stroke": "#dbe3ec"
+        },
+        {
+          "kind": "text",
+          "x": 40,
+          "y": 742,
+          "text": "Operating points describe a precision–recall trade-off on the holdout, not an independently validated policy.",
+          "font_size": 12,
+          "fill": "#475569",
+          "font_weight": 400
+        }
+      ]
+    }
+  ],
+  "plots": [
+    {
+      "kind": "operating",
+      "filename": "operating-points.svg",
+      "eyebrow": "Credit card fraud / recorded holdout",
+      "title": "Choose an operating point explicitly",
+      "subtitle": "Precision and recall at four stored LightGBM thresholds",
+      "precision": [
+        0.806,
+        0.851,
+        0.905,
+        0.964
+      ],
+      "recall": [
+        0.773,
+        0.76,
+        0.76,
+        0.707
+      ],
+      "threshold": [
+        0.962,
+        0.9842,
+        0.9907,
+        0.9961
+      ],
+      "footnote": "Thresholds and displayed performance use the same holdout: 56,962 transactions, 75 frauds.",
+      "source": "Source: models/metadata.json. Lines connect discrete operating points; this is not a full PR curve."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+flowchart TD
+    CSV["Historical transactions"] --> F["Shared feature engineering"]
+    F --> S["Chronological 80/20 split"]
+    S --> T["Class-weighted LightGBM"]
+    S --> E["Holdout evaluation"]
+    T --> E
+    E --> B["Model and threshold metadata"]
+    NEW["Input transaction"] --> F2["Same feature contract"]
+    F2 --> P["FraudPredictor"]
+    B --> P
+    P --> O["Score and alert decision"]
